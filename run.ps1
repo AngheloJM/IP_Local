@@ -1,15 +1,29 @@
 # Compila y ejecuta IP_Local.
-# Añade mingw-w64 (WinLibs) al PATH para que el toolchain GNU encuentre dlltool/gcc.
+# Localiza mingw-w64 (WinLibs) y Npcap y los añade al PATH para el toolchain GNU.
 
-$mingw = "C:\Users\aj.montalvo\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\bin"
-if (Test-Path $mingw) {
+function Find-MingwBin {
+    # 1) Si ya está en el PATH, no hace falta nada.
+    if (Get-Command dlltool.exe -ErrorAction SilentlyContinue) { return $null }
+    # 2) Buscar la instalación de WinLibs hecha con winget (cualquier usuario/variante).
+    $base = Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Packages"
+    if (Test-Path $base) {
+        $bin = Get-ChildItem $base -Directory -Filter "BrechtSanders.WinLibs*" -ErrorAction SilentlyContinue |
+            ForEach-Object { Join-Path $_.FullName "mingw64\bin" } |
+            Where-Object { Test-Path $_ } | Select-Object -First 1
+        if ($bin) { return $bin }
+    }
+    return $null
+}
+
+$mingw = Find-MingwBin
+if ($mingw) {
     $env:PATH = "$mingw;$env:PATH"
-} else {
-    Write-Warning "No se encontró mingw-w64 en $mingw. Ajusta la ruta en run.ps1."
+} elseif (-not (Get-Command dlltool.exe -ErrorAction SilentlyContinue)) {
+    Write-Warning "No se encontró mingw-w64. Instálalo con: winget install BrechtSanders.WinLibs.POSIX.UCRT --scope user"
 }
 
 # Npcap: sus DLLs (wpcap.dll/Packet.dll) viven en System32\Npcap, fuera del PATH.
-$npcap = "C:\Windows\System32\Npcap"
+$npcap = "$env:WINDIR\System32\Npcap"
 if (Test-Path $npcap) { $env:PATH = "$npcap;$env:PATH" }
 
 Set-Location $PSScriptRoot

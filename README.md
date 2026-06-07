@@ -123,6 +123,15 @@ static/         Dashboard web (HTML/CSS/JS)
 data/oui.csv    (Opcional) Base IEEE completa de fabricantes
 ```
 
+## Licencia y aviso legal
+
+Distribuido bajo licencia [MIT](LICENSE).
+
+⚠️ **Aviso**: las funciones de captura y, en especial, el MITM por ARP spoofing
+deben usarse **únicamente en redes de tu propiedad o con autorización explícita**.
+Interceptar tráfico de redes ajenas es ilegal en la mayoría de jurisdicciones. El
+autor no se responsabiliza de un uso indebido.
+
 ## Ampliar la base de fabricantes
 
 La base embebida cubre marcas comunes. Para identificar **todos** los fabricantes,
