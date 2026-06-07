@@ -1,0 +1,12 @@
+# Artefactos de compilación
+/target
+
+# Datos privados de TU red (MACs, nombres de host, historial) — no publicar
+/data/
+
+# Librerías de enlace de Npcap generadas localmente desde las DLLs
+# (se regeneran con gendef+dlltool; ver README)
+/npcap_lib/
+
+# Logs temporales
+*.log

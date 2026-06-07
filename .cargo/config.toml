@@ -1,0 +1,4 @@
+# Indica al crate `pcap` dónde están las librerías de enlace de Npcap,
+# generadas desde las DLLs con gendef+dlltool (carpeta npcap_lib).
+[env]
+LIBPCAP_LIBDIR = "D:/IP_Local/npcap_lib"

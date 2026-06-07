@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP_Local — Análisis de red</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🛰️ IP_Local</h1>
+    <p class="subtitle">Suite de análisis de tu red local</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="devices">📡 Dispositivos</button>
+    <button class="tab" data-view="telemetry">🔍 Telemetría</button>
+  </nav>
+
+  <!-- ===================== VISTA: DISPOSITIVOS ===================== -->
+  <section id="view-devices" class="view">
+    <div class="netbar" id="netbar">
+      <span class="net-item">Red: <strong id="net-cidr">—</strong></span>
+      <span class="net-item">Interfaz: <strong id="net-iface">—</strong></span>
+      <span class="net-item">Tu IP: <strong id="net-localip">—</strong></span>
+      <span class="net-item">Hosts: <strong id="net-hosts">—</strong></span>
+    </div>
+
+    <div class="controls">
+      <button id="scan-btn">🔍 Escanear red</button>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <span id="progress-text">Listo para escanear</span>
+      </div>
+      <span class="counter" id="found-counter">0 dispositivos</span>
+    </div>
+
+    <div class="alert-bar hidden" id="alert-bar"></div>
+
+    <div class="table-wrap">
+      <table id="devices">
+        <thead>
+          <tr>
+            <th>Estado</th>
+            <th>Etiqueta</th>
+            <th>IP</th>
+            <th>MAC</th>
+            <th>Fabricante</th>
+            <th>Nombre</th>
+            <th>Latencia</th>
+            <th>Puertos</th>
+          </tr>
+        </thead>
+        <tbody id="devices-body">
+          <tr class="empty"><td colspan="8">Pulsa «Escanear red» para empezar.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== VISTA: TELEMETRÍA ===================== -->
+  <section id="view-telemetry" class="view hidden">
+    <div class="info-box">
+      ℹ️ Captura el tráfico de tu interfaz y muestra a qué <strong>servidores externos</strong>
+      te conectas, el <strong>dominio</strong> (vía DNS/SNI/Host, sin romper el cifrado), si va
+      <strong>cifrado o en texto plano</strong> y si parece <strong>telemetría/rastreo</strong>.
+      En una red con switch verás sobre todo el tráfico de <strong>este equipo</strong>.
+    </div>
+
+    <div class="controls">
+      <select id="iface-select" class="select"><option>Cargando interfaces…</option></select>
+      <button id="capture-start">▶ Iniciar captura</button>
+      <button id="capture-stop" disabled>⏹ Detener</button>
+      <span class="cap-status" id="cap-status">Detenida</span>
+    </div>
+
+    <div class="mitm-box">
+      <strong>⚠️ Modo avanzado — Auditar un dispositivo (MITM por ARP)</strong>
+      <p>
+        Redirige el tráfico del dispositivo elegido (p. ej. tu Smart TV) a través de este PC para
+        analizarlo. <strong>Requiere ejecutar como administrador.</strong> Puede ralentizar ese
+        dispositivo; al detener se restaura el ARP automáticamente. Úsalo solo en tu propia red.
+      </p>
+      <div class="controls">
+        <select id="target-select" class="select"><option value="">Elige un dispositivo…</option></select>
+        <button id="mitm-start">🎯 Auditar dispositivo</button>
+        <span class="cap-status" id="mitm-status"></span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="chk"><input type="checkbox" id="filter-telemetry" /> Solo telemetría/rastreo</label>
+      <label class="chk"><input type="checkbox" id="filter-plain" /> Solo texto plano (sin cifrar)</label>
+      <span class="counter" id="tel-counter">0 conexiones</span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="telemetry">
+        <thead>
+          <tr>
+            <th>Dispositivo</th>
+            <th>Destino</th>
+            <th>Puerto</th>
+            <th>Cifrado</th>
+            <th>Tipo</th>
+            <th>Datos</th>
+            <th>Paquetes</th>
+            <th>Última vez</th>
+          </tr>
+        </thead>
+        <tbody id="telemetry-body">
+          <tr class="empty"><td colspan="8">Inicia la captura para ver las conexiones externas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Sólo para uso en tu propia red · IP_Local</p>
+  </footer>
+
+  <script src="/app.js"></script>
+  <script src="/telemetry.js"></script>
+</body>
+</html>

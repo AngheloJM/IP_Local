@@ -1,0 +1,246 @@
+:root {
+  --bg: #0f1419;
+  --panel: #1a212b;
+  --panel-2: #232c38;
+  --accent: #4fd1c5;
+  --accent-2: #63b3ed;
+  --text: #e2e8f0;
+  --muted: #8b97a7;
+  --ok: #48bb78;
+  --warn: #ed8936;
+  --border: #2d3748;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px;
+}
+
+header h1 { margin: 0; font-size: 1.8rem; }
+.subtitle { color: var(--muted); margin: 4px 0 20px; }
+
+.netbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.net-item { color: var(--muted); font-size: 0.9rem; }
+.net-item strong { color: var(--accent); }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+#scan-btn {
+  background: var(--accent);
+  color: #06251f;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+#scan-btn:hover { filter: brightness(1.1); }
+#scan-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.progress-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; }
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--panel-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+#progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.2s;
+}
+#progress-text { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.counter { color: var(--accent-2); font-weight: 600; }
+
+.table-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 11px 16px; font-size: 0.9rem; }
+thead th {
+  background: var(--panel-2);
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+tbody tr { border-top: 1px solid var(--border); }
+tbody tr:hover { background: var(--panel-2); }
+td.mono { font-family: "Cascadia Code", Consolas, monospace; }
+.empty td { text-align: center; color: var(--muted); padding: 28px; }
+
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.dot.ping { background: var(--ok); }
+.dot.arp { background: var(--warn); }
+.status-label { font-size: 0.8rem; color: var(--muted); }
+
+.vendor-tag {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+}
+.vendor-tag.random { color: var(--warn); border-color: var(--warn); }
+.vendor-tag.self { color: var(--accent); border-color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Alerta de dispositivos nuevos */
+.alert-bar {
+  background: rgba(237, 137, 54, 0.12);
+  border: 1px solid var(--warn);
+  color: #f6ad55;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+.hidden { display: none; }
+
+/* Badge NUEVO */
+.badge { font-size: 0.65rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 8px; }
+.badge.new { background: var(--warn); color: #1a1008; }
+tr.row-new { background: rgba(237, 137, 54, 0.06); }
+
+/* Etiquetas editables */
+.label-edit { cursor: pointer; border-bottom: 1px dashed var(--border); padding-bottom: 1px; }
+.label-edit:hover { border-bottom-color: var(--accent); }
+.label-input {
+  background: var(--panel-2);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  width: 140px;
+}
+
+/* Botón y resultados de puertos */
+.ports-btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--accent-2);
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.ports-btn:hover { border-color: var(--accent-2); }
+.ports-btn:disabled { opacity: 0.5; cursor: wait; }
+.ports-row td { background: var(--bg); font-size: 0.85rem; }
+.port-chip {
+  display: inline-block;
+  background: var(--panel-2);
+  border: 1px solid var(--accent-2);
+  color: var(--accent-2);
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin: 2px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+/* Pestañas */
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+.tab {
+  background: none;
+  border: none;
+  color: var(--muted);
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.view.hidden { display: none; }
+
+/* Caja informativa */
+.info-box {
+  background: rgba(99, 179, 237, 0.08);
+  border: 1px solid var(--accent-2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  color: #a9cde8;
+  line-height: 1.5;
+}
+
+/* Selector y controles de captura */
+.select {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  min-width: 280px;
+}
+#capture-start { background: var(--ok); color: #06251a; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+#capture-stop { background: var(--warn); color: #1a1008; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+#capture-start:disabled, #capture-stop:disabled { opacity: 0.45; cursor: not-allowed; }
+.cap-status { color: var(--muted); font-size: 0.9rem; }
+.cap-status.active { color: var(--ok); }
+.chk { color: var(--muted); font-size: 0.88rem; cursor: pointer; }
+
+/* Panel MITM (modo avanzado) */
+.mitm-box {
+  background: rgba(237, 137, 54, 0.06);
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.mitm-box strong { color: var(--warn); }
+.mitm-box p { color: var(--muted); font-size: 0.84rem; line-height: 1.5; margin: 8px 0 12px; }
+#mitm-start { background: var(--warn); color: #1a1008; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+#mitm-start:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Tabla telemetría */
+.enc.yes { color: var(--ok); font-size: 0.82rem; }
+.enc.no { color: var(--warn); font-size: 0.82rem; }
+.tag-tel { background: var(--warn); color: #1a1008; padding: 2px 8px; border-radius: 5px; font-size: 0.75rem; font-weight: 600; }
+tr.row-telemetry { background: rgba(237, 137, 54, 0.07); }
+.sample {
+  margin-top: 4px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 3px 6px;
+  border-radius: 4px;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+footer { margin-top: 22px; color: var(--muted); font-size: 0.8rem; text-align: center; }
